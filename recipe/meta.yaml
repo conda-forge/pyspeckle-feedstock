@@ -1,24 +1,25 @@
 {% set name = "pyspeckle" %}
-{% set version = "0.6.1" %}
+{% set version = "1.0.0" %}
+{% set python_min = "3.11" %}
 
 package:
   name: {{ name|lower }}
   version: {{ version }}
 
 source:
-  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/pyspeckle-{{ version }}.tar.gz
-  sha256: b5b3077914969ec6c6873906b5172732614b68c027735bfd7f2e0bca7892177c
+  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/pyspeckle-{{ version }}.tar.gz
+  sha256: 6005842bd601d52b22f21e8264e6f6580eaf6af59665c1c6e6e03c67196b0be5
 
 build:
   noarch: python
-  script: {{ PYTHON }} -m pip install . -vv
+  script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
   number: 0
 
 requirements:
   host:
     - pip
     - python {{ python_min }}
-    - setuptools >=44
+    - setuptools >=77
   run:
     - matplotlib-base
     - numpy
@@ -28,6 +29,9 @@ requirements:
 test:
   imports:
     - pyspeckle
+    - pyspeckle.core
+    - pyspeckle.noise
+    - pyspeckle.plots
   commands:
     - pip check
   requires:
@@ -35,16 +39,21 @@ test:
     - python {{ python_min }}
 
 about:
-  home: https://github.com/scottprahl/pyspeckle.git
-  summary: |
-    A collection of routines to generatess and analyze laser speckle.  This is a 
-    python port of SimSpeckle Matlab routines described in Duncan & Kirkpatrick, 
-    "Algorithms for simulation of speckle (laser and otherwise)," in SPIE Vol. 
-    6855 (2008).
+  home: https://github.com/scottprahl/pyspeckle
+  summary: Generate and analyze laser speckle in one, two, and three dimensions
+  description: |
+    A collection of routines to generate and analyze laser speckle.  This is a
+    python port of the SimSpeckle Matlab routines described in Duncan &
+    Kirkpatrick, "Algorithms for simulation of speckle (laser and otherwise),"
+    in SPIE Vol. 6855 (2008).
 
-    This implementation contains code for 1D exponential and gaussian speckle,
-    2D speckle algorithms, and 3D speckle generation.
+    Speckle patterns are generated in one, two, and three dimensions, both
+    polarized (exponential irradiance, unit contrast) and unpolarized
+    (gamma-2 irradiance, contrast 1/sqrt(2)).  Separate routines produce
+    correlated Gaussian sequences with exponential or Gaussian autocorrelation.
 
+    Analysis includes local speckle contrast in each dimension, autocorrelation,
+    and plots of first- and second-order statistics.
   license: MIT
   license_family: MIT
   license_file:
