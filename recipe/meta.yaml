@@ -1,13 +1,13 @@
 {% set name = "pyspeckle" %}
-{% set version = "0.6.1" %}
+{% set version = "1.0.0" %}
 
 package:
   name: {{ name|lower }}
   version: {{ version }}
 
 source:
-  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/pyspeckle-{{ version }}.tar.gz
-  sha256: b5b3077914969ec6c6873906b5172732614b68c027735bfd7f2e0bca7892177c
+  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/pyspeckle-{{ version }}.tar.gz
+  sha256: 6005842bd601d52b22f21e8264e6f6580eaf6af59665c1c6e6e03c67196b0be5
 
 build:
   noarch: python
