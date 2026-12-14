@@ -3,22 +3,29 @@ About pyspeckle-feedstock
 
 Feedstock license: [BSD-3-Clause](https://github.com/conda-forge/pyspeckle-feedstock/blob/main/LICENSE.txt)
 
-Home: https://github.com/scottprahl/pyspeckle.git
+Home: https://github.com/scottprahl/pyspeckle
 
 Package license: MIT
 
-Summary: A collection of routines to generatess and analyze laser speckle.  This is a
-python port of SimSpeckle Matlab routines described in Duncan & Kirkpatrick,
-"Algorithms for simulation of speckle (laser and otherwise)," in SPIE Vol.
-6855 (2008).
-
-This implementation contains code for 1D exponential and gaussian speckle,
-2D speckle algorithms, and 3D speckle generation.
-
+Summary: Generate and analyze laser speckle in one, two, and three dimensions
 
 Development: https://github.com/scottprahl/pyspeckle
 
 Documentation: https://pyspeckle2.readthedocs.io/
+
+A collection of routines to generate and analyze laser speckle.  This is a
+python port of the SimSpeckle Matlab routines described in Duncan &
+Kirkpatrick, "Algorithms for simulation of speckle (laser and otherwise),"
+in SPIE Vol. 6855 (2008).
+
+Speckle patterns are generated in one, two, and three dimensions, both
+polarized (exponential irradiance, unit contrast) and unpolarized
+(gamma-2 irradiance, contrast 1/sqrt(2)).  Separate routines produce
+correlated Gaussian sequences with exponential or Gaussian autocorrelation.
+
+Analysis includes local speckle contrast in each dimension, autocorrelation,
+and plots of first- and second-order statistics.
+
 
 Current build status
 ====================
