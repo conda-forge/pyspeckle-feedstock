@@ -1,5 +1,5 @@
 {% set name = "pyspeckle" %}
-{% set version = "1.1.0" %}
+{% set version = "1.1.1" %}
 {% set python_min = "3.11" %}
 
 package:
@@ -8,7 +8,7 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/pyspeckle-{{ version }}.tar.gz
-  sha256: b9a9d0210df8264b8bdbbfb3efe18f147a41a55a271d9be808c65608ca69e801
+  sha256: 02f258fee4f18d419d314e19fe17d449b2db4e0ad1ea9d9fa6127c9b20dedf55
 
 build:
   noarch: python
